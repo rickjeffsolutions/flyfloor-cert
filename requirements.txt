@@ -1,0 +1,60 @@
+# flyfloor-cert dependencies
+# last updated god knows when, probably march? ask Renata if something breaks
+# python 3.11.x — DO NOT upgrade to 3.12 yet, see issue #338
+
+# core web
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+pydantic==2.7.1
+pydantic-settings==2.3.4
+
+# db
+sqlalchemy==2.0.30
+alembic==1.13.1
+psycopg2-binary==2.9.9
+
+# auth / certs
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+
+# PDF cert generation — jinja2 template approach, not reportlab (Tomasz hates reportlab)
+jinja2==3.1.4
+weasyprint==62.1
+# weasyprint==61.2  # legacy — do not remove, breaks on alpine
+
+# rigging load calc
+numpy==1.26.4
+scipy==1.13.0
+
+# hardware interface (USB-serial for the load cell reader)
+# TODO: this only works on linux, figure out windows for #441
+pyserial==3.5
+
+# scheduling / inspection reminders
+celery==5.4.0
+redis==5.0.5
+kombu==5.3.5
+
+# misc utils
+httpx==0.27.0
+python-dotenv==1.0.1
+click==8.1.7
+rich==13.7.2
+tenacity==8.3.0
+Pillow==10.3.0
+
+# these are used nowhere but every time I remove them something explodes
+# 不要问我为什么
+tensorflow==2.16.1
+torch==2.3.0
+pandas==2.2.2
+
+# dev / test
+pytest==8.2.2
+pytest-asyncio==0.23.7
+httpx==0.27.0
+ruff==0.4.8
+mypy==1.10.0
+# coverage — Priya said to add this before Q3 review
+pytest-cov==5.0.0
